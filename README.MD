@@ -20,6 +20,12 @@
   </a>
 </p>
 
+# 事先声明
+## 本项目原作者已经被发律师函，此仓库是基于3个作者接力而Fork过来的
+### 第一位（原作者）:https://github.com/binaryify/NeteaseCloudMusicApi
+### 第二位:https://github.com/NeteaseCloudMusicApiEnhanced/api-enhanced
+### 第三位:https://github.com/MFC-Creations/NeteaseCloudMusicApi
+### 目前第三位大佬依旧正常更新，，本人目前没有计划进行续开发，等到未来彻底无人维护时，本人将开始维护
 
 
 ## 项目简介
