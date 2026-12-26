@@ -4627,7 +4627,7 @@ qrCodeStatus:20,detailReason:0 验证成功 qrCodeStatus:21,detailReason:0 二�
 
 ### 年度听歌报告
 
-说明: 登录后调用此接口,使用此接口,可获取当前登录用户年度听歌报告，目前支持 2017-2024 年的报告
+说明：登录后可获取当前用户的年度听歌报告，目前支持 2017-2026 年。不同年份的报告字段可能不同。
 
 **必选参数：**
 
@@ -4635,7 +4635,7 @@ qrCodeStatus:20,detailReason:0 验证成功 qrCodeStatus:21,detailReason:0 二�
 
 **接口地址:** `/summary/annual`
 
-**调用例子:** `/summary/annual?year=2024`
+**调用例子:** `/summary/annual?year=2026`
 
 ### 本地歌曲文件匹配网易云歌曲信息
 
