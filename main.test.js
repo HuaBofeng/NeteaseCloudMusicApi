@@ -17,6 +17,28 @@ describe('methods in module', () => {
   })
 })
 
+describe('summary_annual', () => {
+  const summaryAnnual = require('./module/summary_annual')
+  const base = '/api/activity/summary/annual'
+
+  for (const [year, path, data] of [
+    ['2017', '2017/userdata', {}],
+    [2019, '2019/userdata', {}],
+    ['2020', '2020/data', {}],
+    ['2024', '2024/data', {}],
+    ['2025', 'data/get', { year: '2025' }],
+    [2026, 'data/get', { year: '2026' }],
+  ]) {
+    it(`uses the correct report endpoint and payload for ${year}`, () => {
+      const request = (uri, body) => ({ uri, body })
+      assert.deepStrictEqual(summaryAnnual({ year }, request), {
+        uri: `${base}/${path}`,
+        body: data,
+      })
+    })
+  }
+})
+
 const anticheat = require('./util/anticheat')
 const webr1 = require('./util/anticheat/webr1')
 
