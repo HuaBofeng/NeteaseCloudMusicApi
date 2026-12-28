@@ -17,6 +17,28 @@ describe('methods in module', () => {
   })
 })
 
+describe('summary_annual', () => {
+  const summaryAnnual = require('./module/summary_annual')
+  const base = '/api/activity/summary/annual'
+
+  for (const [year, path, data] of [
+    ['2017', '2017/userdata', {}],
+    [2019, '2019/userdata', {}],
+    ['2020', '2020/data', {}],
+    ['2024', '2024/data', {}],
+    ['2025', 'data/get', { year: '2025' }],
+    [2026, 'data/get', { year: '2026' }],
+  ]) {
+    it(`uses the correct report endpoint and payload for ${year}`, () => {
+      const request = (uri, body) => ({ uri, body })
+      assert.deepStrictEqual(summaryAnnual({ year }, request), {
+        uri: `${base}/${path}`,
+        body: data,
+      })
+    })
+  }
+})
+
 const anticheat = require('./util/anticheat')
 const webr1 = require('./util/anticheat/webr1')
 
@@ -79,6 +101,20 @@ describe('anticheat token vectors', () => {
     assert.strictEqual(androidPlain.d, 'dt-value')
     assert.ok(androidPlain.b)
     assert.ok(androidPlain.t)
+  })
+
+  it('builds the offline android token with empty dt and signature', () => {
+    const { androidSign } = require('./util/anticheat/common')
+    const token = anticheat.android.buildAndroidTokenWith(
+      '',
+      1700000000000,
+      TEST_UUID,
+    )
+    const plain = JSON.parse(anticheat.android.decryptAndroidToken(token))
+    assert.strictEqual(plain.r, 5)
+    assert.strictEqual(plain.d, '')
+    assert.ok(plain.b)
+    assert.strictEqual(plain.t, androidSign('', plain.b))
   })
 })
 
